@@ -44,4 +44,4 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 
 ## Dates
 
-`roadmap-dates.tsv` lists all 93 issues in issue order with Phase, Type, Start, Target and Confidence, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks have no dates: they are standing items reviewed monthly and belong in the Risks table view.
+`roadmap-dates.tsv` lists all 93 issues in issue order with Phase, Type, Start, Target and Confidence, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.

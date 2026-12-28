@@ -80,15 +80,15 @@ Issue	Title	Phase	Type	Start	Target	Confidence
 79	Feedback loop: Public changelog and feature voting board	3 · Launch	Feedback loop	2027-09-01	2028-06-30	
 80	Feedback loop: Win/loss notes from sales conversations	4 · Growth	Feedback loop	2027-12-01	2028-06-30	
 81	Feedback loop: Customer advisory board	5 · Scale	Feedback loop	2028-04-01	2028-06-30	
-82	Risk R1: An incumbent ships a comparable decision feature		Risk			
-83	Risk R2: Teams try it but do not change how they decide		Risk			
-84	Risk R3: A small team overcommits and dates slip		Risk			
-85	Risk R4: Dependence on third-party platforms		Risk			
-86	Risk R5: Funding market tightens or traction falls short of Series A expectations		Risk			
-87	Risk R6: Security incident or data breach		Risk			
-88	Risk R7: AI recap is inaccurate, expensive or distrusted		Risk			
-89	Risk R8: Pricing or packaging does not match willingness to pay		Risk			
-90	Risk R9: A key person leaves		Risk			
-91	Risk R10: Compliance arrives too late and blocks mid-market deals		Risk			
-92	Risk R11: Friendly design partners give a false product-market-fit signal		Risk			
-93	Risk R12: Regulation changes how data or AI features must be handled		Risk			
+82	Risk R1: An incumbent ships a comparable decision feature		Risk	2027-01-04	2028-06-30	
+83	Risk R2: Teams try it but do not change how they decide		Risk	2027-03-01	2028-03-31	
+84	Risk R3: A small team overcommits and dates slip		Risk	2027-03-01	2028-06-30	
+85	Risk R4: Dependence on third-party platforms		Risk	2027-04-01	2028-06-30	
+86	Risk R5: Funding market tightens or traction falls short of Series A expectations		Risk	2027-09-01	2028-06-30	
+87	Risk R6: Security incident or data breach		Risk	2027-03-01	2028-06-30	
+88	Risk R7: AI recap is inaccurate, expensive or distrusted		Risk	2027-12-01	2028-06-30	
+89	Risk R8: Pricing or packaging does not match willingness to pay		Risk	2027-06-01	2028-06-30	
+90	Risk R9: A key person leaves		Risk	2027-01-04	2028-06-30	
+91	Risk R10: Compliance arrives too late and blocks mid-market deals		Risk	2027-06-01	2028-06-30	
+92	Risk R11: Friendly design partners give a false product-market-fit signal		Risk	2027-03-01	2027-08-31	
+93	Risk R12: Regulation changes how data or AI features must be handled		Risk	2027-01-04	2028-06-30	
