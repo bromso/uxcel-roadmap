@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadline — 18-month product roadmap</title>
+<meta name="description" content="A phased product roadmap for Threadline, a fictional team-collaboration SaaS: phases, milestones, feedback loops, risks and decision gates.">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#fffdf9; --ink:#1c1b19; --muted:#5a564f; --line:#d9d4c9; --soft:#ece8df;
+  --accent:#1f5f73;
+  --p0:#5b4b8a; --p1:#1f6f8b; --p2:#2e7d4f; --p3:#b4491f; --p4:#8a2f5c; --p5:#3d4a5c;
+  --low:#e3efe5; --med:#f6e9c4; --high:#f3d3c8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#161614; --surface:#1f1f1c; --ink:#efece5; --muted:#b3aea3; --line:#3a3934; --soft:#2a2925;
+    --accent:#8cc7d9; --low:#22392a; --med:#4a3f1c; --high:#55291f;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:10}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+header.hero{padding:4rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}
+h1{font:600 clamp(2.2rem,5vw,3.6rem)/1.08 var(--serif);margin:0 0 1rem;letter-spacing:-.01em;max-width:18ch}
+h2{font:600 1.9rem/1.2 var(--serif);margin:0 0 .5rem}
+h3{font:600 1.05rem/1.3 var(--sans);margin:0 0 .4rem}
+h4{font:600 .78rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .35rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;max-width:62ch;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);max-width:70ch}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0;padding:.6rem 0;display:flex;gap:1.25rem;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+nav.toc a{text-decoration:none;color:var(--muted);padding:.25rem 0;display:inline-block}
+nav.toc a:hover{color:var(--ink);text-decoration:underline}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.sec-intro{max-width:68ch;color:var(--muted);margin-bottom:1.75rem}
+.num{font:600 .85rem var(--sans);color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:.4rem}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.15rem 1.25rem}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.stat b{display:block;font:600 1.7rem/1.1 var(--serif)}
+.stat span{font-size:.88rem;color:var(--muted)}
+ul{padding-left:1.15rem;margin:0 0 1rem}
+li{margin-bottom:.3rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:720px}
+caption{text-align:left;padding:.8rem 1rem;font-weight:600;border-bottom:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:.65rem 1rem;border-bottom:1px solid var(--line)}
+thead th{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;padding:.1rem .5rem;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.tag.low{background:var(--low)} .tag.med{background:var(--med)} .tag.high{background:var(--high)}
+.chip{display:inline-block;color:#fff;font-size:.74rem;font-weight:600;padding:.12rem .55rem;border-radius:3px;white-space:nowrap}
+.c0{background:var(--p0)}.c1{background:var(--p1)}.c2{background:var(--p2)}.c3{background:var(--p3)}.c4{background:var(--p4)}.c5{background:var(--p5)}
+
+/* Timeline */
+.gantt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.gantt{min-width:1060px;padding:1rem 1rem 1.25rem}
+.grow{display:grid;grid-template-columns:128px 1fr;align-items:stretch}
+.grow>.lbl{font-size:.8rem;font-weight:600;padding:.5rem .75rem .5rem 0;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(36,1fr);gap:4px 0;padding:4px 0;border-top:1px solid var(--line);
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100%/18) 100%}
+.track.head{border-top:0;background:none;padding:0}
+.yr{font-size:.76rem;font-weight:700;letter-spacing:.08em;padding:.15rem .4rem;color:var(--muted)}
+.mo{grid-column:span 2;font-size:.74rem;color:var(--muted);padding:.15rem .4rem;border-left:1px solid var(--line)}
+.bar{font-size:.74rem;line-height:1.25;padding:.35rem .45rem;border-radius:3px;margin:0 2px;min-height:2.3rem;
+  background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--muted);overflow:hidden}
+.bar.phase{color:#fff;border:0;font-weight:600;min-height:2.9rem}
+.bar.phase small{display:block;font-weight:400;opacity:.92}
+.ms{justify-self:end;align-self:center;width:1.5rem;height:1.5rem;margin-right:-.75rem;display:grid;place-items:center;
+  font-size:.68rem;font-weight:700;color:var(--bg);position:relative;z-index:1}
+.ms::before{content:"";position:absolute;inset:.15rem;background:var(--ink);transform:rotate(45deg);z-index:-1}
+.ms.g::before{background:var(--p3)}
+.mslist{columns:2 320px;column-gap:2rem;padding-left:1.4rem;font-size:.9rem;margin-top:1.25rem}
+.mslist li{break-inside:avoid}
+.mslist time{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.82rem;color:var(--muted);margin:.9rem 0 0}
+.legend .ms{display:inline-grid;margin:0 .4rem 0 0;vertical-align:middle}
+
+/* Phases */
+.phase{border-top:6px solid var(--pc);margin-bottom:1.25rem}
+.phase header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;justify-content:space-between;margin-bottom:.5rem}
+.phase header h3{font:600 1.4rem/1.2 var(--serif);margin:0}
+.phase .when{font-size:.88rem;color:var(--muted);font-weight:600}
+.phase .goal{font-size:1.02rem;max-width:75ch}
+.phase .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 2rem}
+.gate{background:var(--soft);border-radius:4px;padding:.8rem 1rem;margin-top:1rem;font-size:.92rem}
+.gate strong{display:block;margin-bottom:.25rem}
+
+/* Loop */
+.loop{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;counter-reset:s}
+.loop li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;margin:0;font-size:.9rem}
+.loop li::before{content:counter(s);display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:.85rem;margin-bottom:.5rem}
+.loop b{display:block}
+
+/* Risk matrix */
+.matrix{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;font-size:.85rem;max-width:520px}
+.matrix .ax{color:var(--muted);font-size:.76rem;font-weight:600;padding:.3rem .5rem;display:grid;place-items:center;text-align:center}
+.matrix .cell{min-height:4.2rem;border-radius:4px;padding:.45rem;display:flex;flex-wrap:wrap;gap:.3rem;align-content:flex-start;border:1px solid var(--line)}
+.rid{font-weight:700;font-size:.76rem;background:var(--surface);border:1px solid var(--ink);border-radius:3px;padding:0 .35rem}
+footer{padding:2.5rem 0 4rem;color:var(--muted);font-size:.88rem}
+
+@media print{
+  nav.toc{display:none} body{background:#fff;font-size:11pt} section{padding:1.5rem 0}
+  .gantt-scroll,.tablewrap{overflow:visible} .gantt,table{min-width:0}
+  .card,.phase,tr{break-inside:avoid} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Product roadmap · January 2027 – June 2028 · Fictional case study</p>
+    <h1>Threadline: from first interview to Series A in 18 months</h1>
+    <p class="lede">Threadline is a collaboration workspace where every discussion ends in a recorded decision, an owner and a next step. This roadmap takes it from concept through private alpha, closed beta and public launch, into growth and enterprise readiness, with a go/no-go gate at the end of every phase.</p>
+    <div class="grid g4" style="margin-top:2rem">
+      <div class="card stat"><b>6 phases</b><span>each closed by a measurable gate</span></div>
+      <div class="card stat"><b>15 milestones</b><span>including alpha, two betas, v1.0 and v2.0</span></div>
+      <div class="card stat"><b>9 → 13 people</b><span>team size across the plan</span></div>
+      <div class="card stat"><b>€2.4M seed</b><span>about 22 months of runway at planned burn</span></div>
+    </div>
+    <p class="note" style="margin-top:1.25rem">Threadline, its team, customers and every figure here are invented for a product-roadmapping exercise. Numbers are planning assumptions, not data.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap"><ul>
+    <li><a href="#context">Context</a></li>
+    <li><a href="#alignment">Needs &amp; objectives</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#phases">Phases</a></li>
+    <li><a href="#priorities">Prioritisation</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#feedback">Feedback loops</a></li>
+    <li><a href="#risks">Risks</a></li>
+    <li><a href="#adapt">Adapting the plan</a></li>
+  </ul></div>
+</nav>
+
+<main id="main">
+
+<section id="context"><div class="wrap">
+  <span class="num">01</span>
+  <h2>Context and strategy</h2>
+  <p class="sec-intro">Remote and hybrid teams talk in chat, write in docs and track work in an issue tracker. The decision that connects the three is usually buried in a thread nobody can find a month later. Threadline owns that one moment and integrates with everything around it.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The problem</h3>
+      <ul>
+        <li>Decisions are made in chat and lost within days; people re-open them or act on outdated ones.</li>
+        <li>Team members in other time zones find out what was decided by reading hundreds of messages.</li>
+        <li>Action items agreed in a discussion never reach the tracker, so nobody owns them.</li>
+      </ul>
+      <h3 style="margin-top:1rem">The product</h3>
+      <p>A <strong>decision thread</strong> is a structured discussion with a question, options, a deadline and a decider. Closing it produces a decision record, owners and tasks that sync to Slack, Linear and Jira. The searchable <strong>decision log</strong> and a weekly <strong>digest</strong> keep everyone current without meetings.</p>
+    </div>
+    <div class="card">
+      <h3>Target market</h3>
+      <p>Product, engineering and design teams of 10–150 people at remote or hybrid software companies, mainly in Europe and North America. They already pay for Slack or Teams and an issue tracker, and can buy a tool on a team budget without procurement.</p>
+      <h3 style="margin-top:1rem">Positioning</h3>
+      <p>Threadline works alongside chat and trackers and does not try to replace them. That keeps the build small enough for a nine-person team and removes the main objection to switching.</p>
+      <h3 style="margin-top:1rem">Constraints</h3>
+      <ul>
+        <li>Four engineers, one designer, one product manager at the start.</li>
+        <li>Series A conversations need to open by month 15, so traction evidence has to exist by then.</li>
+        <li>Incumbents can copy any single feature within two quarters.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:2rem">Roadmap principles</h3>
+  <div class="grid g4">
+    <div class="card"><h3>Outcomes before features</h3><p class="note">Each phase commits to a result. The feature list under it can change when evidence does.</p></div>
+    <div class="card"><h3>Integrate, don't rebuild</h3><p class="note">No chat, no video, no task board. Engineering time goes into the decision workflow.</p></div>
+    <div class="card"><h3>Gates decide, dates don't</h3><p class="note">A phase ends when its exit criteria are met. If they are missed, the plan changes, as set out in section 09.</p></div>
+    <div class="card"><h3>Capacity is reserved</h3><p class="note">60% planned roadmap, 20% feedback-driven work, 20% quality and technical debt, every sprint.</p></div>
+  </div>
+</div></section>
+
+<section id="alignment"><div class="wrap">
+  <span class="num">02</span>
+  <h2>User needs mapped to business objectives</h2>
+  <p class="sec-intro">Three people have to say yes for a team to adopt and pay for Threadline. Each roadmap theme exists because it serves one of their needs and one business objective at the same time.</p>
+  <div class="grid g3" style="margin-bottom:1.5rem">
+    <div class="card"><h3>Maya, engineering manager</h3><p class="note">Leads 12 people across three time zones. Champion and day-to-day admin.</p><p>“I spend Monday re-explaining what we decided on Thursday.”</p></div>
+    <div class="card"><h3>Jonas, senior designer</h3><p class="note">Individual contributor. Uses the product daily or not at all.</p><p>“I don't want another inbox. Tell me what needs my input and what changed.”</p></div>
+    <div class="card"><h3>Priya, COO</h3><p class="note">Budget holder at a 90-person company. Signs off on anything company-wide.</p><p>“Show me it's secure, that people use it, and what it replaces.”</p></div>
+  </div>
+  <div class="tablewrap"><table>
+    <caption>How each user need connects to a business objective and a place on the roadmap</caption>
+    <thead><tr><th scope="col">User need</th><th scope="col">Who</th><th scope="col">Roadmap theme</th><th scope="col">Business objective</th><th scope="col">Measured by</th><th scope="col">Phase</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Reach a decision without a meeting</th><td>Maya</td><td>Decision threads with decider and deadline</td><td>Prove the core value</td><td>Decisions closed per team per week</td><td><span class="chip c1">1 Alpha</span></td></tr>
+      <tr><th scope="row">Stay in the tools I already use</th><td>Jonas</td><td>Slack, Linear and Jira integrations</td><td>Lower adoption friction</td><td>Activation rate; share of threads started from Slack</td><td><span class="chip c1">1</span> <span class="chip c2">2 Beta</span></td></tr>
+      <tr><th scope="row">Catch up quickly after time away</th><td>Jonas</td><td>Weekly digest, then AI recap</td><td>Retention</td><td>Week-4 team retention; digest open rate</td><td><span class="chip c2">2</span> <span class="chip c4">4 Growth</span></td></tr>
+      <tr><th scope="row">Find what was decided and why</th><td>Maya, Jonas</td><td>Decision log and search</td><td>Compounding value, harder to leave</td><td>Searches per active user; log views</td><td><span class="chip c2">2 Beta</span></td></tr>
+      <tr><th scope="row">Get the team started in one sitting</th><td>Maya</td><td>Guided onboarding and templates</td><td>Self-serve acquisition</td><td>Time to first closed decision</td><td><span class="chip c2">2</span> <span class="chip c3">3 Launch</span></td></tr>
+      <tr><th scope="row">See whether decisions get carried out</th><td>Maya, Priya</td><td>Team insights dashboard</td><td>Expansion to more teams</td><td>Seats added per paying account</td><td><span class="chip c4">4 Growth</span></td></tr>
+      <tr><th scope="row">Meet security and compliance requirements</th><td>Priya</td><td>SOC 2, SAML SSO, SCIM, audit log</td><td>Move up-market, raise contract value</td><td>Business-tier accounts; deals lost to security review</td><td><span class="chip c3">3</span>–<span class="chip c5">5 Scale</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <span class="num">03</span>
+  <h2>Timeline at a glance</h2>
+  <p class="sec-intro">Eighteen months, six phases, five workstreams. Numbered diamonds are milestones; orange diamonds are go/no-go gates. The full list follows the chart.</p>
+  <div class="gantt-scroll" role="region" aria-label="Roadmap timeline chart, scrollable" tabindex="0">
+    <div class="gantt" id="gantt" aria-hidden="true"></div>
+  </div>
+  <p class="legend"><span><span class="ms">n</span> Milestone</span><span><span class="ms g">n</span> Phase gate (go / adjust / stop)</span><span>Thin vertical lines mark month boundaries</span></p>
+  <p class="note" style="margin-top:.75rem"><strong>Confidence in dates:</strong> high through alpha exit (May 2027), medium through launch (November 2027), low after that. Dates in 2028 are quarter-level estimates and will move with what the earlier gates show.</p>
+  <noscript><p class="note">The chart needs JavaScript. The milestone list and phase details below contain the same information.</p></noscript>
+  <h3 style="margin-top:2rem">Milestones</h3>
+  <ol class="mslist" id="mslist"></ol>
+</div></section>
+
+<section id="phases"><div class="wrap">
+  <span class="num">04</span>
+  <h2>Phases, deliverables and exit criteria</h2>
+  <p class="sec-intro">Each phase lists what ships, what the go-to-market and operations work is, what is deliberately left out, and the evidence required to move on.</p>
+
+  <article class="card phase" style="--pc:var(--p0)">
+    <header><h3>Phase 0 · Discover and validate</h3><span class="when">January – February 2027 · 8 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> confirm that lost decisions are a problem teams will change behaviour and pay to fix, before writing production code.</p>
+    <div class="cols">
+      <div><h4>Product and research</h4><ul>
+        <li>30 problem interviews across the three personas</li>
+        <li>Competitive teardown of eight adjacent tools</li>
+        <li>Clickable prototype of the decision thread, tested with 12 teams</li>
+        <li>Opportunity solution tree and MVP scope</li>
+      </ul></div>
+      <div><h4>Go-to-market and operations</h4><ul>
+        <li>Recruit eight design-partner teams under a written agreement</li>
+        <li>Willingness-to-pay survey (Van Westendorp, 80 responses)</li>
+        <li>Landing page and waitlist</li>
+        <li>Architecture spike: Slack app model, data model, hosting region</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Production code beyond the spike</li>
+        <li>Brand identity beyond a name and a landing page</li>
+        <li>Paid acquisition</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 1, end of February 2027</strong>At least 70% of interviewed teams rank lost decisions among their top three collaboration problems; 8 design partners signed; 9 of 12 prototype testers complete a decision unaided; median acceptable price at or above €6 per user per month.</div>
+  </article>
+
+  <article class="card phase" style="--pc:var(--p1)">
+    <header><h3>Phase 1 · Build the MVP, private alpha</h3><span class="when">March – May 2027 · 12 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> get the smallest complete decision workflow into the hands of eight design-partner teams (about 120 people) and see whether they use it weekly without being asked.</p>
+    <div class="cols">
+      <div><h4>Product deliverables</h4><ul>
+        <li>Decision threads: question, options, decider, deadline, outcome</li>
+        <li>Owners and next steps on every closed decision</li>
+        <li>Slack app: start a thread from a message, notify, close in Slack</li>
+        <li>Google sign-in, workspaces, basic roles</li>
+        <li><strong>Alpha 0.1</strong> mid-April; fortnightly alpha releases after that</li>
+      </ul></div>
+      <div><h4>Platform and operations</h4><ul>
+        <li>CI/CD, staging environment, error monitoring</li>
+        <li>Event tracking plan and analytics instrumentation from day one</li>
+        <li>Design system v1, WCAG 2.2 AA as the baseline</li>
+        <li>Shared Slack channel with every design partner</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Billing, self-serve sign-up, onboarding flows</li>
+        <li>Search, digest, any second integration</li>
+        <li>Mobile layouts beyond basic responsiveness</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 2, end of May 2027</strong>5 of 8 alpha teams close three or more decisions a week for three consecutive weeks; median time from workspace creation to first closed decision under 24 hours; no open severity-1 defects; the top five alpha complaints have a planned response.</div>
+  </article>
+
+  <article class="card phase" style="--pc:var(--p2)">
+    <header><h3>Phase 2 · Closed beta</h3><span class="when">June – August 2027 · 13 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> find out whether teams with no relationship to the founders activate, stay and pay. This is the product-market-fit test.</p>
+    <div class="cols">
+      <div><h4>Product deliverables</h4><ul>
+        <li><strong>Beta 0.5</strong> (mid-June): guided onboarding, invite flow, weekly digest</li>
+        <li>Decision log with search and filters</li>
+        <li>Notification controls and quiet hours</li>
+        <li><strong>Beta 0.8</strong> (mid-August): Linear and Jira sync, Stripe billing</li>
+      </ul></div>
+      <div><h4>Go-to-market and operations</h4><ul>
+        <li>60 teams invited from the waitlist in three cohorts of 20</li>
+        <li>Pricing test: two price points across cohorts two and three</li>
+        <li>Help centre, in-app feedback widget, support inbox</li>
+        <li>Performance and reliability work; SOC 2 Type I preparation starts</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Open sign-up</li>
+        <li>AI features</li>
+        <li>Microsoft Teams, SSO, admin controls</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 3, end of August 2027 (product-market fit check)</strong>40% of beta teams activated; week-4 team retention at 45% or higher; 40% of surveyed users “very disappointed” if Threadline went away; NPS of 30 or more; 10 teams converted to paid.</div>
+  </article>
+
+  <article class="card phase" style="--pc:var(--p3)">
+    <header><h3>Phase 3 · Public launch</h3><span class="when">September – November 2027 · 13 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> open the product to everyone, make it buyable without talking to anyone, and prove the self-serve funnel works.</p>
+    <div class="cols">
+      <div><h4>Product deliverables</h4><ul>
+        <li><strong>Open beta</strong> (mid-September): self-serve sign-up, waitlist released</li>
+        <li><strong>v1.0 general availability</strong> (mid-October): Free and Team plans, plan limits, workspace admin</li>
+        <li><strong>v1.1</strong> (late November): 12 decision templates, installable web app for mobile</li>
+        <li>Public changelog and status page</li>
+      </ul></div>
+      <div><h4>Go-to-market and operations</h4><ul>
+        <li>Launch campaign: Product Hunt, Slack App Directory listing, six customer stories</li>
+        <li>Pricing: Free up to 10 members; Team at €8 per user per month</li>
+        <li>On-call rota, incident process, 99.9% uptime target</li>
+        <li>Hire: one engineer, one customer success manager</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Native iOS and Android apps</li>
+        <li>Sales team or outbound</li>
+        <li>Enterprise features</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 4, end of November 2027</strong>1,200 teams signed up; 100 paying teams and €12–15k MRR; activation at 45%; week-4 retention at 50%; uptime at or above 99.9% since v1.0; support first response under four working hours.</div>
+  </article>
+
+  <article class="card phase" style="--pc:var(--p4)">
+    <header><h3>Phase 4 · Grow and deepen</h3><span class="when">December 2027 – March 2028 · 17 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> improve activation and retention, give accounts a reason to add seats, and build acquisition loops that do not depend on launch-week attention.</p>
+    <div class="cols">
+      <div><h4>Product deliverables</h4><ul>
+        <li><strong>v1.3</strong> (mid-January): Microsoft Teams app, calendar deadlines</li>
+        <li><strong>v1.5</strong> (mid-February): AI recap of long threads, personal “what did I miss”</li>
+        <li>Team insights: decision cycle time, follow-through rate</li>
+        <li>Import from Notion and Confluence decision pages</li>
+      </ul></div>
+      <div><h4>Go-to-market and operations</h4><ul>
+        <li>Referral programme and shareable public decision pages</li>
+        <li>Onboarding experiments, two per sprint</li>
+        <li>SOC 2 Type I report (December); Type II observation period starts</li>
+        <li>Hire: product designer with research focus</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Custom AI models; recap uses a hosted model behind a cost cap</li>
+        <li>Languages other than English</li>
+        <li>On-premise deployment</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 5, end of March 2028</strong>3,000 teams signed up; 300 paying teams and €35–45k MRR; activation at 55%; week-4 retention at 55%; net revenue retention at or above 100%; 15% of new sign-ups arriving through referral or shared pages.</div>
+  </article>
+
+  <article class="card phase" style="--pc:var(--p5)">
+    <header><h3>Phase 5 · Scale and enterprise readiness</h3><span class="when">April – June 2028 · 13 weeks</span></header>
+    <p class="goal"><strong>Goal:</strong> remove the reasons larger companies cannot buy, open the platform to customers' own tooling, and reach the numbers a Series A needs.</p>
+    <div class="cols">
+      <div><h4>Product deliverables</h4><ul>
+        <li><strong>v2.0</strong> (mid-May): Business plan with SAML SSO, SCIM, audit log, advanced roles</li>
+        <li>Public API and webhooks</li>
+        <li>EU data residency option</li>
+        <li>Cross-team decision log for multi-team accounts</li>
+      </ul></div>
+      <div><h4>Go-to-market and operations</h4><ul>
+        <li>Business plan at €16 per user per month, annual contracts</li>
+        <li>Sales-assisted motion for accounts above 50 seats; first account executive</li>
+        <li>SOC 2 Type II report (June)</li>
+        <li>Customer advisory board, eight accounts</li>
+      </ul></div>
+      <div><h4>Not in this phase</h4><ul>
+        <li>Custom contracts below 100 seats</li>
+        <li>Marketplace for third-party apps</li>
+        <li>New product lines</li>
+      </ul></div>
+    </div>
+    <div class="gate"><strong>Gate 6, end of June 2028 (Series A readiness)</strong>5,500 teams signed up; 520 paying teams and €70–85k MRR; 8 Business-plan accounts of 100 seats or more; week-4 retention at 60%; logo churn under 3% a month; SOC 2 Type II issued.</div>
+  </article>
+</div></section>
+
+<section id="priorities"><div class="wrap">
+  <span class="num">05</span>
+  <h2>How features earned their place</h2>
+  <p class="sec-intro">Candidates are scored with RICE: reach (teams affected per quarter) × impact (0.25 to 3) × confidence, divided by effort in person-months. Scores are re-run at every monthly roadmap review as estimates are replaced with data.</p>
+  <div class="tablewrap"><table>
+    <caption>RICE scores for the main candidates, highest first</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col" class="n">Reach</th><th scope="col" class="n">Impact</th><th scope="col" class="n">Confidence</th><th scope="col" class="n">Effort</th><th scope="col" class="n">Score</th><th scope="col">Decision</th></tr></thead>
+    <tbody id="rice"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:1rem">Two placements depart from the score on purpose. Decision threads ship first because every other feature depends on them. SAML SSO and SCIM score low on reach but are scheduled in phase 5 because they block every deal above about 100 seats, which is where the Business plan revenue comes from.</p>
+</div></section>
+
+<section id="metrics"><div class="wrap">
+  <span class="num">06</span>
+  <h2>Success metrics and growth targets</h2>
+  <p class="sec-intro">One north-star metric, four inputs the team can move directly, and a target for each at every gate.</p>
+  <div class="grid g2" style="margin-bottom:1.5rem">
+    <div class="card">
+      <h3>North star: weekly deciding teams</h3>
+      <p>The number of teams that closed three or more decisions in the past seven days. It counts teams because the product has no value for one person alone, and it counts closed decisions because that is the moment a team gets what it came for.</p>
+    </div>
+    <div class="card">
+      <h3>Input metrics</h3>
+      <ul>
+        <li><strong>Acquisition:</strong> teams signed up per week, by channel</li>
+        <li><strong>Activation:</strong> share of new teams with 3 members and 1 closed decision within 7 days</li>
+        <li><strong>Retention:</strong> share of activated teams still deciding weekly in week 4</li>
+        <li><strong>Revenue:</strong> paying teams, MRR, net revenue retention</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <caption>Targets at each gate</caption>
+    <thead><tr><th scope="col">Gate</th><th scope="col">When</th><th scope="col" class="n">Teams signed up</th><th scope="col" class="n">Weekly deciding teams</th><th scope="col" class="n">Activation</th><th scope="col" class="n">Week-4 retention</th><th scope="col" class="n">Paying teams</th><th scope="col" class="n">MRR</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2 · Alpha exit</th><td>May 2027</td><td class="n">8</td><td class="n">5</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">0</td><td class="n">€0</td></tr>
+      <tr><th scope="row">3 · PMF check</th><td>Aug 2027</td><td class="n">68</td><td class="n">25</td><td class="n">40%</td><td class="n">45%</td><td class="n">10</td><td class="n">≈ €1k</td></tr>
+      <tr><th scope="row">4 · Launch review</th><td>Nov 2027</td><td class="n">1,200</td><td class="n">350</td><td class="n">45%</td><td class="n">50%</td><td class="n">100</td><td class="n">€12–15k</td></tr>
+      <tr><th scope="row">5 · Growth review</th><td>Mar 2028</td><td class="n">3,000</td><td class="n">900</td><td class="n">55%</td><td class="n">55%</td><td class="n">300</td><td class="n">€35–45k</td></tr>
+      <tr><th scope="row">6 · Series A readiness</th><td>Jun 2028</td><td class="n">5,500</td><td class="n">1,700</td><td class="n">60%</td><td class="n">60%</td><td class="n">520</td><td class="n">€70–85k</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:1rem">Assumptions behind the revenue line: about 9% of signed-up teams convert to paid, an average paying team has 17 seats, and the blended price rises from €8 to about €9 per seat once the Business plan exists. The ranges are the committed figure and the stretch figure; hiring is tied to the committed one.</p>
+</div></section>
+
+<section id="feedback"><div class="wrap">
+  <span class="num">07</span>
+  <h2>Feedback loops</h2>
+  <p class="sec-intro">Feedback changes the roadmap only if someone owns it, it arrives on a schedule, and there is a meeting where it can displace planned work. Every loop below has all three.</p>
+  <ol class="loop" aria-label="The feedback cycle">
+    <li><b>Collect</b>Interviews, in-app surveys, analytics, support, sales notes. Everything lands in one tagged insight repository.</li>
+    <li><b>Synthesise</b>Weekly 45-minute triage by product, design and customer success. Signals are grouped by user need, not by feature request.</li>
+    <li><b>Decide</b>Monthly roadmap review re-scores RICE and moves items. The 20% feedback capacity is allocated here.</li>
+    <li><b>Ship</b>Fortnightly releases behind feature flags, to a beta ring first.</li>
+    <li><b>Measure</b>Every release has a success metric and a review date two to four weeks out.</li>
+    <li><b>Close the loop</b>Changelog entry and a personal reply to everyone who asked. Shipped, planned or declined, they hear back.</li>
+  </ol>
+  <div class="tablewrap" style="margin-top:1.5rem"><table>
+    <caption>Feedback sources, cadence and where each one feeds in</caption>
+    <thead><tr><th scope="col">Loop</th><th scope="col">Type</th><th scope="col">Cadence</th><th scope="col">Owner</th><th scope="col">Feeds into</th><th scope="col">Active from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Continuous discovery interviews (3 a week)</th><td>Qualitative</td><td>Weekly</td><td>Product manager, designer</td><td>Opportunity tree, next phase scope</td><td><span class="chip c0">0</span></td></tr>
+      <tr><th scope="row">Design-partner channel and fortnightly calls</th><td>Qualitative</td><td>Continuous / fortnightly</td><td>Product manager</td><td>Sprint backlog, alpha priorities</td><td><span class="chip c1">1</span></td></tr>
+      <tr><th scope="row">Product analytics: funnels, cohorts, feature usage</th><td>Quantitative</td><td>Weekly dashboard review</td><td>Product manager, tech lead</td><td>Activation and retention experiments</td><td><span class="chip c1">1</span></td></tr>
+      <tr><th scope="row">Moderated usability tests (5 participants)</th><td>Qualitative</td><td>Before each major release</td><td>Designer</td><td>Design changes before build</td><td><span class="chip c0">0</span></td></tr>
+      <tr><th scope="row">In-app micro-surveys after key actions</th><td>Both</td><td>Triggered, sampled</td><td>Designer</td><td>Friction log, onboarding</td><td><span class="chip c2">2</span></td></tr>
+      <tr><th scope="row">Product-market-fit survey and NPS</th><td>Quantitative</td><td>At gates 3–6; NPS quarterly</td><td>Product manager</td><td>Gate decision, positioning</td><td><span class="chip c2">2</span></td></tr>
+      <tr><th scope="row">Support ticket tagging</th><td>Both</td><td>Weekly triage</td><td>Customer success</td><td>Bug priority, help content, backlog</td><td><span class="chip c2">2</span></td></tr>
+      <tr><th scope="row">A/B experiments on onboarding and pricing</th><td>Quantitative</td><td>Two per sprint from phase 4</td><td>Growth lead</td><td>Funnel changes, pricing page</td><td><span class="chip c2">2</span></td></tr>
+      <tr><th scope="row">Cancellation survey and churn interviews</th><td>Both</td><td>Every cancellation; 5 calls a month</td><td>Customer success</td><td>Retention roadmap</td><td><span class="chip c3">3</span></td></tr>
+      <tr><th scope="row">Public changelog and feature voting board</th><td>Qualitative</td><td>Continuous</td><td>Product manager</td><td>Demand signal for RICE reach</td><td><span class="chip c3">3</span></td></tr>
+      <tr><th scope="row">Win/loss notes from sales conversations</th><td>Qualitative</td><td>Monthly review</td><td>CEO, account executive</td><td>Business plan scope, objections</td><td><span class="chip c4">4</span></td></tr>
+      <tr><th scope="row">Customer advisory board (8 accounts)</th><td>Qualitative</td><td>Quarterly</td><td>CEO, product manager</td><td>Next-year strategy</td><td><span class="chip c5">5</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g4" style="margin-top:1.5rem">
+    <div class="card"><h3>Weekly</h3><p class="note">Insight triage. Metrics dashboard. Three customer conversations.</p></div>
+    <div class="card"><h3>Fortnightly</h3><p class="note">Sprint review with real usage data. Release to beta ring.</p></div>
+    <div class="card"><h3>Monthly</h3><p class="note">Roadmap review: re-score, re-order, publish what changed and why.</p></div>
+    <div class="card"><h3>Per phase</h3><p class="note">Gate review with leadership: go, adjust or stop. Retrospective.</p></div>
+  </div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <span class="num">08</span>
+  <h2>Risks and mitigation</h2>
+  <p class="sec-intro">Twelve risks, each with an early-warning signal that is checked on a schedule, so the response starts before the damage shows up in revenue. The register is reviewed at every monthly roadmap review.</p>
+  <h3>Likelihood and impact</h3>
+  <div class="matrix" id="matrix" role="img" aria-label="Risk matrix. The table below lists every risk with its likelihood and impact."></div>
+  <div class="tablewrap" style="margin-top:1.5rem"><table>
+    <caption>Risk register</caption>
+    <thead><tr><th scope="col">ID</th><th scope="col">Risk</th><th scope="col">Likelihood</th><th scope="col">Impact</th><th scope="col">Early-warning signal</th><th scope="col">Mitigation (now)</th><th scope="col">Contingency (if it happens)</th><th scope="col">Owner</th></tr></thead>
+    <tbody id="risktable"></tbody>
+  </table></div>
+</div></section>
+
+<section id="adapt"><div class="wrap">
+  <span class="num">09</span>
+  <h2>Adapting the plan</h2>
+  <p class="sec-intro">The roadmap is expected to change. These rules say in advance how, so a missed target leads to a decision within a week.</p>
+  <div class="tablewrap"><table>
+    <caption>What happens at each gate</caption>
+    <thead><tr><th scope="col">Outcome</th><th scope="col">Condition</th><th scope="col">Response</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="tag low">Go</span></th><td>All exit criteria met, or one missed by less than 10%</td><td>Start the next phase as planned.</td></tr>
+      <tr><th scope="row"><span class="tag med">Adjust</span></th><td>One or two criteria missed by more than 10%</td><td>Extend the phase by up to four weeks with a single focus metric. Later phases shift by the same amount; phase 5 scope is cut to protect the Series A date.</td></tr>
+      <tr><th scope="row"><span class="tag high">Stop and rethink</span></th><td>Retention or PMF criteria missed after an extension</td><td>Freeze new feature work. Two-week discovery sprint on the segment that retained best, then re-plan around that segment or a narrower use case.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g3" style="margin-top:1.5rem">
+    <div class="card">
+      <h3>If we are ahead</h3>
+      <p class="note">Gate 3 passed with retention above 55%.</p>
+      <ul><li>Bring open beta forward by three weeks</li><li>Pull the Microsoft Teams app into phase 3</li><li>Make the second engineering hire early</li></ul>
+    </div>
+    <div class="card">
+      <h3>If we are on plan</h3>
+      <p class="note">Criteria met within the 10% tolerance.</p>
+      <ul><li>Roadmap as written</li><li>Hiring follows committed MRR, not stretch</li><li>Series A conversations open in April 2028</li></ul>
+    </div>
+    <div class="card">
+      <h3>If we are behind</h3>
+      <p class="note">MRR more than 30% under the committed figure at gate 4 or 5.</p>
+      <ul><li>Pause hiring; runway extends to about 26 months</li><li>Drop EU data residency and import tools</li><li>Narrow marketing to the best-converting segment</li></ul>
+    </div>
+  </div>
+  <h3 style="margin-top:2rem">Deliberately not on this roadmap</h3>
+  <div class="grid g4">
+    <div class="card"><h3>Built-in chat or video</h3><p class="note">Competes with tools customers already pay for and would consume the whole team.</p></div>
+    <div class="card"><h3>Native mobile apps</h3><p class="note">The installable web app covers reading and approving. Revisit if mobile sessions pass 25%.</p></div>
+    <div class="card"><h3>Task management</h3><p class="note">Next steps sync out to Linear and Jira. Threadline does not become a tracker.</p></div>
+    <div class="card"><h3>On-premise hosting</h3><p class="note">EU residency answers most data-location objections at a fraction of the cost.</p></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Threadline is a fictional company created for a product-roadmapping project. Names, people and figures are invented.</p>
+</div></footer>
+
+<script>
+// ---------- Timeline data: m = months since 1 Jan 2027 ----------
+const phases=[
+ {n:0,name:"Discover",sub:"Validate",s:0,e:2},
+ {n:1,name:"Build MVP",sub:"Private alpha",s:2,e:5},
+ {n:2,name:"Closed beta",sub:"PMF test",s:5,e:8},
+ {n:3,name:"Public launch",sub:"v1.0",s:8,e:11},
+ {n:4,name:"Grow and deepen",sub:"v1.3 – v1.5",s:11,e:15},
+ {n:5,name:"Scale",sub:"v2.0, enterprise",s:15,e:18}];
+const lanes=[
+ {name:"Research and design",bars:[
+  ["Problem interviews",0,2,1],["Design system v1",2,4.5,1],["Onboarding design",5,7,1],["Launch UX polish",7.5,10,1],["Insights and AI UX",11,14,1],["Admin UX",14.5,17,1],
+  ["Continuous discovery: three customer conversations a week",2,18,2]]},
+ {name:"Product",bars:[
+  ["Prototype",0.5,2,1],["Threads and decisions",2,5,1],["Onboarding, digest, search",5,8,1],["Self-serve, templates, PWA",8,11,1],["AI recap, team insights",11,15,1],["Business plan, admin",15,18,1]]},
+ {name:"Integrations",bars:[
+  ["Slack app",3,5,1],["Linear and Jira sync",5.5,8,1],["Teams, calendar",11,13,1],["Notion import",13,15,1],["Public API, webhooks",15,17.5,1]]},
+ {name:"Platform and trust",bars:[
+  ["CI, auth, analytics",2,4.5,1],["Performance",6,8,1],["SOC 2 Type I",8,12,1],["SOC 2 Type II observation",12,18,1],
+  ["SAML, SCIM, EU region",15,17.5,2]]},
+ {name:"Go-to-market",bars:[
+  ["Design partners",0,2.5,1],["Waitlist and content",2.5,6.5,1],["Pricing, billing",6.5,8.5,1],["Launch campaign",8.5,11,1],["Referral loops",11,14.5,1],["Sales-assist",14.5,18,1]]}];
+const milestones=[
+ [1.5,"Mid-Feb 2027","Prototype tested with 12 teams"],
+ [2,"End Feb 2027","Gate 1: problem validated, 8 design partners signed",1],
+ [3.5,"Mid-Apr 2027","Alpha 0.1 released to design partners"],
+ [5,"End May 2027","Gate 2: MVP feature-complete, alpha exit",1],
+ [5.5,"Mid-Jun 2027","Closed beta 0.5 opens to the first of 60 teams"],
+ [7.5,"Mid-Aug 2027","Beta 0.8: billing, Linear and Jira sync"],
+ [8,"End Aug 2027","Gate 3: product-market fit check",1],
+ [8.5,"Mid-Sep 2027","Open beta, waitlist released"],
+ [9.5,"Mid-Oct 2027","v1.0 general availability"],
+ [11,"End Nov 2027","Gate 4: launch review; v1.1 templates and mobile web app",1],
+ [12,"End Dec 2027","SOC 2 Type I report"],
+ [13.5,"Mid-Feb 2028","v1.5 AI recap"],
+ [15,"End Mar 2028","Gate 5: growth review",1],
+ [16.5,"Mid-May 2028","v2.0 Business plan: SAML, SCIM, audit log, API"],
+ [18,"End Jun 2028","Gate 6: SOC 2 Type II, Series A readiness",1]];
+
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const col=(s,e)=>`${Math.round(s*2)+1} / ${Math.round(e*2)+1}`;
+const g=document.getElementById("gantt");
+const row=(label,track)=>{const r=el("div","grow");r.append(el("div","lbl",label),track);g.append(r)};
+
+let t=el("div","track head");
+[["2027",0,12],["2028",12,18]].forEach(([y,s,e])=>{const d=el("div","yr",y);d.style.gridColumn=col(s,e);t.append(d)});
+row("",t);
+t=el("div","track head");
+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Jan Feb Mar Apr May Jun".split(" ").forEach(m=>t.append(el("div","mo",m)));
+row("",t);
+
+t=el("div","track");
+phases.forEach(p=>{const b=el("div","bar phase c"+p.n,`${p.n} · ${p.name}<small>${p.sub}</small>`);b.style.gridColumn=col(p.s,p.e);b.style.background=`var(--p${p.n})`;t.append(b)});
+row("Phase",t);
+
+t=el("div","track");t.style.minHeight="2.4rem";
+milestones.forEach(([m,,,gate],i)=>{const d=el("div","ms"+(gate?" g":""),i+1);const c=Math.round(m*2);d.style.gridColumn=`${c} / ${c+1}`;d.style.gridRow=1;t.append(d)});
+row("Milestones",t);
+
+lanes.forEach(l=>{t=el("div","track");
+ l.bars.forEach(([name,s,e,r])=>{const b=el("div","bar",name);b.style.gridColumn=col(s,e);b.style.gridRow=r;
+  const ph=phases.find(p=>s>=p.s&&s<p.e);b.style.borderLeftColor=`var(--p${ph.n})`;t.append(b)});
+ row(l.name,t)});
+
+const ml=document.getElementById("mslist");
+milestones.forEach(([, when,text,gate])=>ml.append(el("li",null,`<time>${when}</time> — ${gate?"<strong>"+text+"</strong>":text}`)));
+
+// ---------- RICE ----------
+const rice=[
+ ["Decision threads (core workflow)",600,3,.9,6,"<span class='chip c1'>Phase 1</span> Foundation for everything else"],
+ ["Slack app",500,2,.8,3,"<span class='chip c1'>Phase 1</span>"],
+ ["Weekly decision digest",600,1,.8,1.5,"<span class='chip c2'>Phase 2</span>"],
+ ["Guided onboarding and templates",600,2,.7,3,"<span class='chip c2'>Phase 2</span> – <span class='chip c3'>3</span>"],
+ ["Decision log search",450,1,.8,2,"<span class='chip c2'>Phase 2</span>"],
+ ["Linear and Jira sync",350,2,.8,4,"<span class='chip c2'>Phase 2</span>"],
+ ["AI recap and catch-up",500,2,.5,5,"<span class='chip c4'>Phase 4</span> Confidence rises after beta data"],
+ ["Microsoft Teams app",250,2,.6,4,"<span class='chip c4'>Phase 4</span>"],
+ ["SAML SSO and SCIM",60,3,.8,4,"<span class='chip c5'>Phase 5</span> Strategic: unblocks large accounts"],
+ ["Native mobile apps",300,1,.5,9,"Not planned. Mobile web app instead"],
+ ["Built-in video calls",200,.5,.3,10,"Declined. Outside positioning"]
+].map(r=>[...r,r[1]*r[2]*r[3]/r[4]]).sort((a,b)=>b[6]-a[6]);
+const rb=document.getElementById("rice");
+rice.forEach(([f,r,i,c,e,d,s])=>rb.append(el("tr",null,
+ `<th scope="row">${f}</th><td class="n">${r}</td><td class="n">${i}</td><td class="n">${Math.round(c*100)}%</td><td class="n">${e}</td><td class="n"><strong>${Math.round(s)}</strong></td><td>${d}</td>`)));
+
+// ---------- Risks: [id, risk, likelihood, impact, signal, mitigation, contingency, owner] (1 low, 2 medium, 3 high) ----------
+const risks=[
+ ["R1","An incumbent (Slack, Notion, Atlassian) ships a comparable decision feature",3,2,
+  "Competitor changelogs and beta programmes, checked monthly; mentions in lost-deal notes",
+  "Work across tools instead of inside one; invest in depth a bundled feature will not match (log, follow-through insights)",
+  "Reposition as the cross-tool decision record; prioritise import from the competitor's feature","CEO"],
+ ["R2","Teams try it but do not change how they decide, so activation and retention stay low",3,3,
+  "Activation under 35% or week-4 retention under 40% in any beta cohort",
+  "Start threads from inside Slack; templates for common decisions; onboarding around one real decision; dedicated experiment capacity",
+  "Gate 3 ‘adjust’ path: extend beta, focus on the best-retaining segment, cut scope elsewhere","Product manager"],
+ ["R3","A small team overcommits and dates slip",3,2,
+  "Sprint completion under 75% for two sprints running; unplanned work above 30%",
+  "60/20/20 capacity split; explicit ‘not in this phase’ lists; two-week buffer before each public date",
+  "Cut scope, keep the date; phase 5 items are the first to move","Tech lead"],
+ ["R4","Dependence on third-party platforms: API changes, rate limits, slow app-directory approval",2,3,
+  "Deprecation notices; app review open for more than three weeks",
+  "Integration layer isolated behind adapters; submit directory listings six weeks ahead; core workflow usable on the web without Slack",
+  "Email and web fallbacks; bring Microsoft Teams forward to reduce reliance on one platform","Tech lead"],
+ ["R5","Funding market tightens or traction is short of Series A expectations",2,3,
+  "MRR more than 30% under committed at gate 4 or 5; runway under 9 months",
+  "Hiring tied to committed MRR; cash review monthly; investor updates from month 6",
+  "‘Behind’ scenario: hiring freeze, annual-plan discount for cash, bridge round from existing investors","CEO"],
+ ["R6","Security incident or data breach",1,3,
+  "Findings from penetration test and dependency scanning; anomalous access alerts",
+  "SOC 2 controls from phase 2; encryption in transit and at rest; least-privilege access; annual penetration test",
+  "Incident response plan with 72-hour notification; status page; independent post-incident review","Tech lead"],
+ ["R7","AI recap is inaccurate, expensive, or distrusted",2,2,
+  "Thumbs-down rate above 15%; model cost above €0.40 per active user per month",
+  "Human-confirmed summaries; sources linked for every claim; per-workspace cost cap; workspace-level opt-out",
+  "Limit to paid plans or to on-request use; fall back to the non-AI digest","Product manager"],
+ ["R8","Pricing or packaging does not match willingness to pay",2,2,
+  "Free-to-paid conversion under 5%; discount requests in more than a third of sales conversations",
+  "Willingness-to-pay research in phase 0; price test in closed beta; early customers keep their price",
+  "Change the free-plan limit or the unit of pricing; test in new cohorts only","Growth lead"],
+ ["R9","A key person leaves",1,2,
+  "One-to-ones and quarterly engagement check; single-owner areas in the codebase",
+  "Documented architecture decisions; pairing across areas; equity vesting; no component with one maintainer",
+  "Contract cover from the network; re-plan the affected workstream at the next review","CEO"],
+ ["R10","Compliance arrives too late and blocks mid-market deals",2,2,
+  "Security questionnaires failed; deals stalled at security review",
+  "Start SOC 2 preparation in phase 2; publish a security page and standard questionnaire answers at launch",
+  "Share the Type I report and auditor letter under NDA; offer a pilot limited to non-sensitive use","Tech lead"],
+ ["R11","Friendly design partners give a false product-market-fit signal",2,3,
+  "Gap of more than 15 points in retention between design partners and waitlist cohorts",
+  "Gate 3 is measured only on teams with no prior relationship; behaviour counts for more than stated opinion",
+  "Treat as PMF not yet proven: ‘adjust’ path with further discovery on cold cohorts","Product manager"],
+ ["R12","Regulation changes how data or AI features must be handled (GDPR, EU AI Act)",1,2,
+  "Regulatory guidance updates, reviewed quarterly with counsel",
+  "EU hosting from day one; data-processing agreement at launch; no customer data used to train models",
+  "Feature flags allow AI to be disabled by region or account","CEO"]];
+const lv=["","Low","Medium","High"],cls=["","low","med","high"];
+const rt=document.getElementById("risktable");
+risks.forEach(([id,r,l,i,sig,mit,con,own])=>rt.append(el("tr",null,
+ `<th scope="row">${id}</th><td><strong>${r}</strong></td><td><span class="tag ${cls[l]}">${lv[l]}</span></td><td><span class="tag ${cls[i]}">${lv[i]}</span></td><td>${sig}</td><td>${mit}</td><td>${con}</td><td>${own}</td>`)));
+const mx=document.getElementById("matrix");
+for(let l=3;l>=1;l--){
+ mx.append(el("div","ax",lv[l]+"<br>likelihood"));
+ for(let i=1;i<=3;i++){const sev=l*i>=6?"high":l*i>=3?"med":"low";const c=el("div","cell");c.style.background=`var(--${sev})`;
+  risks.filter(r=>r[2]===l&&r[3]===i).forEach(r=>c.append(el("span","rid",r[0])));mx.append(c)}
+}
+mx.append(el("div","ax",""));
+for(let i=1;i<=3;i++)mx.append(el("div","ax",lv[i]+" impact"));
+</script>
+</body>
+</html>
