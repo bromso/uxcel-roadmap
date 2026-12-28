@@ -41,3 +41,7 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 3. Roadmap view: layout Roadmap, dates `Start` and `Target`, grouped by `Phase`, markers on for milestones, filtered to exclude `Type` Risk and Feedback loop.
 4. Risks view: table filtered to `label:"type: risk"`.
 5. Feedback loops view: table filtered to `label:"type: feedback loop"`.
+
+## Dates
+
+`roadmap-dates.tsv` lists all 93 issues in issue order with Phase, Type, Start, Target and Confidence, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks have no dates: they are standing items reviewed monthly and belong in the Risks table view.
