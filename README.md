@@ -26,6 +26,7 @@ A fictional 18-month product roadmap for a team-collaboration SaaS, written for 
 |---|---|
 | Phases | Labels `phase: 0 discovery` to `phase: 5 scale` |
 | Milestones | 15 repository milestones: six gates and nine releases or reports, with due dates |
+| Parent issues | 8 issues labelled `type: epic`: one per phase, one for feedback loops, one for the risk register. Every other issue is a sub-issue of one of them |
 | Deliverables, releases, gates | Issues labelled `type: deliverable`, `type: release`, `type: gate` |
 | Feedback loops | 12 issues labelled `type: feedback loop`, each with signal, decision, cadence and owner |
 | Risks | 12 issues labelled `type: risk`, with `likelihood:` and `impact:` labels, trigger, mitigation and contingency |
@@ -36,15 +37,15 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 
 ## Setting up the project board
 
-1. Add all issues from this repository to the project.
-2. Create the fields `Phase`, `Type` and `Confidence` (single select) and `Start` and `Target` (date). Fill them from the labels and the table in each issue.
+1. Add all issues from this repository to the project. Every issue is assigned and has a milestone and a parent, so the built-in Assignees, Milestone, Parent issue and Sub-issues progress columns fill by themselves once shown.
+2. Create the fields `Phase`, `Type` and `Confidence` (single select), `Start` and `Target` (date) and `Estimate` (number). `Type` needs the options Deliverable, Release, Gate, Feedback loop, Risk and Epic. Fill them with the script below.
 3. Roadmap view: layout Roadmap, dates `Start` and `Target`, grouped by `Phase`, markers on for milestones, filtered to exclude `Type` Risk and Feedback loop.
 4. Risks view: table filtered to `label:"type: risk"`.
 5. Feedback loops view: table filtered to `label:"type: feedback loop"`.
 
 ## Dates
 
-`roadmap-dates.tsv` and `roadmap-dates.csv` (same content) list all 93 issues in issue order with Phase, Type, Start, Target, Confidence and Estimate, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.
+`roadmap-dates.tsv` and `roadmap-dates.csv` (same content) list all 101 issues in issue order with Phase, Type, Start, Target, Confidence and Estimate, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.
 
 ### Effort estimates
 
@@ -81,6 +82,6 @@ node scripts/fill-project-fields.mjs
 
 - Start and Target must be date fields. Phase, Type and Confidence can be single-select or text fields. Estimate must be a number field.
 - A single-select option matches with or without the phase number, so `0 · Discovery` in the file fits an option named `Discovery`. If an option is missing, the script stops before writing anything and lists what to add.
-- Risks have no phase, confidence or estimate, and feedback loops have no confidence; blank values are left untouched.
+- Risks have no phase, confidence or estimate, feedback loops have no confidence, and parent issues have no estimate (theirs is the sum of their sub-issues); blank values are left untouched.
 - If a field has another name, pass it with `--start-field`, `--target-field`, `--phase-field`, `--type-field`, `--confidence-field` or `--estimate-field`. A Phase, Type, Confidence or Estimate field that does not exist is skipped with a warning.
 - Issues that are not on the board are skipped and listed at the end.
