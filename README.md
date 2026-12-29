@@ -3,6 +3,7 @@
 A fictional 18-month product roadmap for a team-collaboration SaaS, written for the Uxcel brief "Build a Product Roadmap". Threadline, its team and all figures are invented.
 
 - **Visual summary:** `index.html`, a single self-contained page that also prints to PDF.
+- **Case study:** [`CASE-STUDY.md`](CASE-STUDY.md), how the project was made, the prompts behind it and how it could run as an agentic workflow.
 - **Working roadmap:** the issues and milestones in this repository, meant to be shown on a GitHub Projects board.
 
 ## Strategy
