@@ -45,3 +45,21 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 ## Dates
 
 `roadmap-dates.tsv` and `roadmap-dates.csv` (same content) list all 93 issues in issue order with Phase, Type, Start, Target and Confidence, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.
+
+### Filling the board from the file
+
+`scripts/fill-project-dates.mjs` writes the Start and Target dates from `roadmap-dates.csv` to the project's date fields. It needs Node 18 or later and the GitHub CLI signed in with project access.
+
+```bash
+gh auth refresh -s project
+```
+
+```bash
+node scripts/fill-project-dates.mjs --dry-run
+```
+
+```bash
+node scripts/fill-project-dates.mjs
+```
+
+If the date fields have other names, pass them with `--start-field` and `--target-field`. Issues that are not on the board are skipped and listed at the end.
