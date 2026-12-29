@@ -48,18 +48,22 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 
 ### Filling the board from the file
 
-`scripts/fill-project-dates.mjs` writes the Start and Target dates from `roadmap-dates.csv` to the project's date fields. It needs Node 18 or later and the GitHub CLI signed in with project access.
+`scripts/fill-project-fields.mjs` writes Start, Target, Phase, Type and Confidence from `roadmap-dates.csv` to the project's fields. It needs Node 18 or later and the GitHub CLI signed in with project access.
 
 ```bash
 gh auth refresh -s project
 ```
 
 ```bash
-node scripts/fill-project-dates.mjs --dry-run
+node scripts/fill-project-fields.mjs --dry-run
 ```
 
 ```bash
-node scripts/fill-project-dates.mjs
+node scripts/fill-project-fields.mjs
 ```
 
-If the date fields have other names, pass them with `--start-field` and `--target-field`. Issues that are not on the board are skipped and listed at the end.
+- Start and Target must be date fields. Phase, Type and Confidence can be single-select or text fields.
+- A single-select option matches with or without the phase number, so `0 · Discovery` in the file fits an option named `Discovery`. If an option is missing, the script stops before writing anything and lists what to add.
+- Risks have no phase or confidence, and feedback loops have no confidence; blank values are left untouched.
+- If a field has another name, pass it with `--start-field`, `--target-field`, `--phase-field`, `--type-field` or `--confidence-field`. A Phase, Type or Confidence field that does not exist is skipped with a warning.
+- Issues that are not on the board are skipped and listed at the end.
