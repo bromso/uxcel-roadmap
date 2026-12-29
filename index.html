@@ -389,13 +389,13 @@ footer{padding:2.5rem 0 4rem;color:var(--muted);font-size:.88rem}
 <section id="priorities"><div class="wrap">
   <span class="num">05</span>
   <h2>How features earned their place</h2>
-  <p class="sec-intro">Candidates are scored with RICE: reach (teams affected per quarter) × impact (0.25 to 3) × confidence, divided by effort in person-months. Scores are re-run at every monthly roadmap review as estimates are replaced with data.</p>
+  <p class="sec-intro">Candidates are scored with RICE: reach (teams affected per quarter) × impact (0.25 to 3) × confidence, divided by effort in person-weeks. Effort figures are the same estimates carried by the roadmap issues. Scores are re-run at every monthly roadmap review as estimates are replaced with data.</p>
   <div class="tablewrap"><table>
     <caption>RICE scores for the main candidates, highest first</caption>
-    <thead><tr><th scope="col">Feature</th><th scope="col" class="n">Reach</th><th scope="col" class="n">Impact</th><th scope="col" class="n">Confidence</th><th scope="col" class="n">Effort</th><th scope="col" class="n">Score</th><th scope="col">Decision</th></tr></thead>
+    <thead><tr><th scope="col">Feature</th><th scope="col" class="n">Reach</th><th scope="col" class="n">Impact</th><th scope="col" class="n">Confidence</th><th scope="col" class="n">Effort (person-weeks)</th><th scope="col" class="n">Score</th><th scope="col">Decision</th></tr></thead>
     <tbody id="rice"></tbody>
   </table></div>
-  <p class="note" style="margin-top:1rem">Two placements depart from the score on purpose. Decision threads ship first because every other feature depends on them. SAML SSO and SCIM score low on reach but are scheduled in phase 5 because they block every deal above about 100 seats, which is where the Business plan revenue comes from.</p>
+  <p class="note" style="margin-top:1rem">Two placements depart from the score on purpose. Decision threads ship first, although the Slack app and the digest score slightly higher, because every other feature depends on them. SAML SSO and SCIM score low on reach but are scheduled in phase 5 because they block every deal above about 100 seats, which is where the Business plan revenue comes from.</p>
 </div></section>
 
 <section id="metrics"><div class="wrap">
@@ -596,17 +596,17 @@ milestones.forEach(([, when,text,gate])=>ml.append(el("li",null,`<time>${when}</
 
 // ---------- RICE ----------
 const rice=[
- ["Decision threads (core workflow)",600,3,.9,6,"<span class='chip c1'>Phase 1</span> Foundation for everything else"],
- ["Slack app",500,2,.8,3,"<span class='chip c1'>Phase 1</span>"],
- ["Weekly decision digest",600,1,.8,1.5,"<span class='chip c2'>Phase 2</span>"],
- ["Guided onboarding and templates",600,2,.7,3,"<span class='chip c2'>Phase 2</span> – <span class='chip c3'>3</span>"],
- ["Decision log search",450,1,.8,2,"<span class='chip c2'>Phase 2</span>"],
- ["Linear and Jira sync",350,2,.8,4,"<span class='chip c2'>Phase 2</span>"],
- ["AI recap and catch-up",500,2,.5,5,"<span class='chip c4'>Phase 4</span> Confidence rises after beta data"],
- ["Microsoft Teams app",250,2,.6,4,"<span class='chip c4'>Phase 4</span>"],
- ["SAML SSO and SCIM",60,3,.8,4,"<span class='chip c5'>Phase 5</span> Strategic: unblocks large accounts"],
- ["Native mobile apps",300,1,.5,9,"Not planned. Mobile web app instead"],
- ["Built-in video calls",200,.5,.3,10,"Declined. Outside positioning"]
+ ["Decision threads (core workflow)",600,3,.9,21,"<span class='chip c1'>Phase 1</span> Foundation for everything else"],
+ ["Slack app",500,2,.8,10,"<span class='chip c1'>Phase 1</span>"],
+ ["Weekly decision digest",600,1,.8,6,"<span class='chip c2'>Phase 2</span>"],
+ ["Guided onboarding and templates",600,2,.7,12,"<span class='chip c2'>Phase 2</span> – <span class='chip c3'>3</span>"],
+ ["Decision log search",450,1,.8,9,"<span class='chip c2'>Phase 2</span>"],
+ ["Linear and Jira sync",350,2,.8,14,"<span class='chip c2'>Phase 2</span>"],
+ ["AI recap and catch-up",500,2,.5,20,"<span class='chip c4'>Phase 4</span> Confidence rises after beta data"],
+ ["Microsoft Teams app",250,2,.6,14,"<span class='chip c4'>Phase 4</span>"],
+ ["SAML SSO and SCIM",60,3,.8,14,"<span class='chip c5'>Phase 5</span> Strategic: unblocks large accounts"],
+ ["Native mobile apps",300,1,.5,39,"Not planned. Mobile web app instead"],
+ ["Built-in video calls",200,.5,.3,43,"Declined. Outside positioning"]
 ].map(r=>[...r,r[1]*r[2]*r[3]/r[4]]).sort((a,b)=>b[6]-a[6]);
 const rb=document.getElementById("rice");
 rice.forEach(([f,r,i,c,e,d,s])=>rb.append(el("tr",null,

@@ -92,3 +92,11 @@ Issue	Title	Phase	Type	Start	Target	Confidence	Estimate
 91	Risk R10: Compliance arrives too late and blocks mid-market deals		Risk	2027-06-01	2028-06-30		
 92	Risk R11: Friendly design partners give a false product-market-fit signal		Risk	2027-03-01	2027-08-31		
 93	Risk R12: Regulation changes how data or AI features must be handled		Risk	2027-01-04	2028-06-30		
+101	Phase 0 · Discover and validate	0 · Discovery	Epic	2027-01-04	2027-02-28	High	
+102	Phase 1 · Build the MVP, private alpha	1 · Alpha	Epic	2027-03-01	2027-05-31	High	
+103	Phase 2 · Closed beta	2 · Beta	Epic	2027-06-01	2027-08-31	Medium	
+104	Phase 3 · Public launch	3 · Launch	Epic	2027-09-01	2027-11-30	Medium	
+105	Phase 4 · Grow and deepen	4 · Growth	Epic	2027-12-01	2028-03-31	Low	
+106	Phase 5 · Scale and enterprise readiness	5 · Scale	Epic	2028-04-01	2028-06-30	Low	
+107	Feedback loops		Epic	2027-01-04	2028-06-30		
+108	Risk register		Epic	2027-01-04	2028-06-30		
