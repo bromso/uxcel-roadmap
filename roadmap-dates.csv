@@ -1,94 +1,94 @@
-Issue,Title,Phase,Type,Start,Target,Confidence
-1,Run 30 problem interviews across the three personas,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-2,Competitive teardown of eight adjacent tools,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-3,Build and test a clickable decision-thread prototype with 12 teams,0 · Discovery,Deliverable,2027-01-18,2027-02-15,High
-4,Opportunity solution tree and MVP scope,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-5,Recruit eight design-partner teams under a written agreement,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-6,"Willingness-to-pay survey (Van Westendorp, 80 responses)",0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-7,Landing page and waitlist,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-8,"Architecture spike: Slack app model, data model, hosting region",0 · Discovery,Deliverable,2027-01-04,2027-02-28,High
-9,"Gate 1: problem validated, design partners signed",0 · Discovery,Gate,2027-02-28,2027-02-28,High
-10,"Decision threads: question, options, decider, deadline, outcome",1 · Alpha,Deliverable,2027-03-01,2027-04-15,High
-11,Owners and next steps on every closed decision,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High
-12,"Slack app: start a thread from a message, notify, close in Slack",1 · Alpha,Deliverable,2027-04-01,2027-05-31,High
-13,"Google sign-in, workspaces, basic roles",1 · Alpha,Deliverable,2027-03-01,2027-04-15,High
-14,"CI/CD, staging environment, error monitoring",1 · Alpha,Deliverable,2027-03-01,2027-03-31,High
-15,Event tracking plan and analytics instrumentation,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High
-16,Design system v1 with WCAG 2.2 AA as the baseline,1 · Alpha,Deliverable,2027-03-01,2027-04-15,High
-17,Shared Slack channel with every design partner,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High
-18,Release: Alpha 0.1 to design partners,1 · Alpha,Release,2027-04-15,2027-04-15,High
-19,"Gate 2: MVP feature-complete, alpha exit",1 · Alpha,Gate,2027-05-31,2027-05-31,High
-20,Guided onboarding and invite flow,2 · Beta,Deliverable,2027-06-01,2027-06-15,Medium
-21,Weekly decision digest,2 · Beta,Deliverable,2027-06-01,2027-06-15,Medium
-22,Decision log with search and filters,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium
-23,Notification controls and quiet hours,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium
-24,Linear and Jira sync,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium
-25,Stripe billing,2 · Beta,Deliverable,2027-07-15,2027-08-15,Medium
-26,Invite 60 waitlist teams in three cohorts of 20,2 · Beta,Deliverable,2027-06-15,2027-08-01,Medium
-27,Pricing test: two price points across cohorts two and three,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium
-28,"Help centre, in-app feedback widget, support inbox",2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium
-29,Performance and reliability work,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium
-30,Start SOC 2 Type I preparation,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium
-31,Release: Closed beta 0.5,2 · Beta,Release,2027-06-15,2027-06-15,Medium
-32,Release: Beta 0.8,2 · Beta,Release,2027-08-15,2027-08-15,Medium
-33,Gate 3: product-market fit check,2 · Beta,Gate,2027-08-31,2027-08-31,Medium
-34,Self-serve sign-up and waitlist release,3 · Launch,Deliverable,2027-09-01,2027-09-15,Medium
-35,"Free and Team plans, plan limits, workspace admin",3 · Launch,Deliverable,2027-09-01,2027-10-15,Medium
-36,12 decision templates,3 · Launch,Deliverable,2027-10-15,2027-11-30,Medium
-37,Installable web app for mobile,3 · Launch,Deliverable,2027-10-15,2027-11-30,Medium
-38,Public changelog and status page,3 · Launch,Deliverable,2027-09-15,2027-10-15,Medium
-39,"Launch campaign: Product Hunt, Slack App Directory listing, six customer stories",3 · Launch,Deliverable,2027-09-15,2027-11-30,Medium
-40,"On-call rota, incident process, 99.9% uptime target",3 · Launch,Deliverable,2027-09-01,2027-10-15,Medium
-41,Hire one engineer and one customer success manager,3 · Launch,Deliverable,2027-09-01,2027-11-30,Medium
-42,Release: Open beta,3 · Launch,Release,2027-09-15,2027-09-15,Medium
-43,Release: v1.0 general availability,3 · Launch,Release,2027-10-15,2027-10-15,Medium
-44,Release: v1.1,3 · Launch,Release,2027-11-30,2027-11-30,Medium
-45,Gate 4: launch review,3 · Launch,Gate,2027-11-30,2027-11-30,Medium
-46,Microsoft Teams app,4 · Growth,Deliverable,2027-12-01,2028-01-15,Low
-47,Calendar deadlines,4 · Growth,Deliverable,2027-12-01,2028-01-15,Low
-48,AI recap of long threads and personal catch-up,4 · Growth,Deliverable,2027-12-01,2028-02-15,Low
-49,"Team insights: decision cycle time, follow-through rate",4 · Growth,Deliverable,2028-01-15,2028-03-31,Low
-50,Import from Notion and Confluence decision pages,4 · Growth,Deliverable,2028-02-15,2028-03-31,Low
-51,Referral programme and shareable public decision pages,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low
-52,"Onboarding experiments, two per sprint",4 · Growth,Deliverable,2027-12-01,2028-03-31,Low
-53,SOC 2 Type I report,4 · Growth,Deliverable,2027-09-01,2027-12-31,Low
-54,Start SOC 2 Type II observation period,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low
-55,Hire product designer with research focus,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low
-56,Release: v1.3,4 · Growth,Release,2028-01-15,2028-01-15,Low
-57,Release: v1.5,4 · Growth,Release,2028-02-15,2028-02-15,Low
-58,Gate 5: growth review,4 · Growth,Gate,2028-03-31,2028-03-31,Low
-59,SAML SSO and SCIM,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low
-60,Audit log and advanced roles,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low
-61,Public API and webhooks,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low
-62,EU data residency option,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low
-63,Cross-team decision log for multi-team accounts,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low
-64,Business plan at €16 per user per month with annual contracts,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low
-65,Sales-assisted motion for accounts above 50 seats; first account executive,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low
-66,SOC 2 Type II report,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low
-67,Customer advisory board of eight accounts,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low
-68,Release: v2.0 Business plan,5 · Scale,Release,2028-05-15,2028-05-15,Low
-69,Gate 6: Series A readiness,5 · Scale,Gate,2028-06-30,2028-06-30,Low
-70,Feedback loop: Continuous discovery interviews,0 · Discovery,Feedback loop,2027-01-04,2028-06-30,
-71,Feedback loop: Moderated usability tests,0 · Discovery,Feedback loop,2027-01-04,2028-06-30,
-72,Feedback loop: Design-partner channel and fortnightly calls,1 · Alpha,Feedback loop,2027-03-01,2028-06-30,
-73,Feedback loop: Product analytics review,1 · Alpha,Feedback loop,2027-03-01,2028-06-30,
-74,Feedback loop: In-app micro-surveys,2 · Beta,Feedback loop,2027-06-01,2028-06-30,
-75,Feedback loop: Product-market-fit survey and NPS,2 · Beta,Feedback loop,2027-06-01,2028-06-30,
-76,Feedback loop: Support ticket tagging,2 · Beta,Feedback loop,2027-06-01,2028-06-30,
-77,Feedback loop: A/B experiments on onboarding and pricing,2 · Beta,Feedback loop,2027-06-01,2028-06-30,
-78,Feedback loop: Cancellation survey and churn interviews,3 · Launch,Feedback loop,2027-09-01,2028-06-30,
-79,Feedback loop: Public changelog and feature voting board,3 · Launch,Feedback loop,2027-09-01,2028-06-30,
-80,Feedback loop: Win/loss notes from sales conversations,4 · Growth,Feedback loop,2027-12-01,2028-06-30,
-81,Feedback loop: Customer advisory board,5 · Scale,Feedback loop,2028-04-01,2028-06-30,
-82,Risk R1: An incumbent ships a comparable decision feature,,Risk,2027-01-04,2028-06-30,
-83,Risk R2: Teams try it but do not change how they decide,,Risk,2027-03-01,2028-03-31,
-84,Risk R3: A small team overcommits and dates slip,,Risk,2027-03-01,2028-06-30,
-85,Risk R4: Dependence on third-party platforms,,Risk,2027-04-01,2028-06-30,
-86,Risk R5: Funding market tightens or traction falls short of Series A expectations,,Risk,2027-09-01,2028-06-30,
-87,Risk R6: Security incident or data breach,,Risk,2027-03-01,2028-06-30,
-88,"Risk R7: AI recap is inaccurate, expensive or distrusted",,Risk,2027-12-01,2028-06-30,
-89,Risk R8: Pricing or packaging does not match willingness to pay,,Risk,2027-06-01,2028-06-30,
-90,Risk R9: A key person leaves,,Risk,2027-01-04,2028-06-30,
-91,Risk R10: Compliance arrives too late and blocks mid-market deals,,Risk,2027-06-01,2028-06-30,
-92,Risk R11: Friendly design partners give a false product-market-fit signal,,Risk,2027-03-01,2027-08-31,
-93,Risk R12: Regulation changes how data or AI features must be handled,,Risk,2027-01-04,2028-06-30,
+Issue,Title,Phase,Type,Start,Target,Confidence,Estimate
+1,Run 30 problem interviews across the three personas,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,6
+2,Competitive teardown of eight adjacent tools,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,2
+3,Build and test a clickable decision-thread prototype with 12 teams,0 · Discovery,Deliverable,2027-01-18,2027-02-15,High,5
+4,Opportunity solution tree and MVP scope,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,2
+5,Recruit eight design-partner teams under a written agreement,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,3
+6,"Willingness-to-pay survey (Van Westendorp, 80 responses)",0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,2
+7,Landing page and waitlist,0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,3
+8,"Architecture spike: Slack app model, data model, hosting region",0 · Discovery,Deliverable,2027-01-04,2027-02-28,High,6
+9,"Gate 1: problem validated, design partners signed",0 · Discovery,Gate,2027-02-28,2027-02-28,High,0.5
+10,"Decision threads: question, options, decider, deadline, outcome",1 · Alpha,Deliverable,2027-03-01,2027-04-15,High,16
+11,Owners and next steps on every closed decision,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High,5
+12,"Slack app: start a thread from a message, notify, close in Slack",1 · Alpha,Deliverable,2027-04-01,2027-05-31,High,10
+13,"Google sign-in, workspaces, basic roles",1 · Alpha,Deliverable,2027-03-01,2027-04-15,High,4
+14,"CI/CD, staging environment, error monitoring",1 · Alpha,Deliverable,2027-03-01,2027-03-31,High,3
+15,Event tracking plan and analytics instrumentation,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High,3
+16,Design system v1 with WCAG 2.2 AA as the baseline,1 · Alpha,Deliverable,2027-03-01,2027-04-15,High,5
+17,Shared Slack channel with every design partner,1 · Alpha,Deliverable,2027-03-01,2027-05-31,High,1
+18,Release: Alpha 0.1 to design partners,1 · Alpha,Release,2027-04-15,2027-04-15,High,1
+19,"Gate 2: MVP feature-complete, alpha exit",1 · Alpha,Gate,2027-05-31,2027-05-31,High,0.5
+20,Guided onboarding and invite flow,2 · Beta,Deliverable,2027-06-01,2027-06-15,Medium,9
+21,Weekly decision digest,2 · Beta,Deliverable,2027-06-01,2027-06-15,Medium,6
+22,Decision log with search and filters,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium,9
+23,Notification controls and quiet hours,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium,4
+24,Linear and Jira sync,2 · Beta,Deliverable,2027-06-15,2027-08-15,Medium,14
+25,Stripe billing,2 · Beta,Deliverable,2027-07-15,2027-08-15,Medium,5
+26,Invite 60 waitlist teams in three cohorts of 20,2 · Beta,Deliverable,2027-06-15,2027-08-01,Medium,3
+27,Pricing test: two price points across cohorts two and three,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium,2
+28,"Help centre, in-app feedback widget, support inbox",2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium,4
+29,Performance and reliability work,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium,6
+30,Start SOC 2 Type I preparation,2 · Beta,Deliverable,2027-06-01,2027-08-31,Medium,3
+31,Release: Closed beta 0.5,2 · Beta,Release,2027-06-15,2027-06-15,Medium,1
+32,Release: Beta 0.8,2 · Beta,Release,2027-08-15,2027-08-15,Medium,1
+33,Gate 3: product-market fit check,2 · Beta,Gate,2027-08-31,2027-08-31,Medium,0.5
+34,Self-serve sign-up and waitlist release,3 · Launch,Deliverable,2027-09-01,2027-09-15,Medium,5
+35,"Free and Team plans, plan limits, workspace admin",3 · Launch,Deliverable,2027-09-01,2027-10-15,Medium,8
+36,12 decision templates,3 · Launch,Deliverable,2027-10-15,2027-11-30,Medium,3
+37,Installable web app for mobile,3 · Launch,Deliverable,2027-10-15,2027-11-30,Medium,6
+38,Public changelog and status page,3 · Launch,Deliverable,2027-09-15,2027-10-15,Medium,2
+39,"Launch campaign: Product Hunt, Slack App Directory listing, six customer stories",3 · Launch,Deliverable,2027-09-15,2027-11-30,Medium,10
+40,"On-call rota, incident process, 99.9% uptime target",3 · Launch,Deliverable,2027-09-01,2027-10-15,Medium,3
+41,Hire one engineer and one customer success manager,3 · Launch,Deliverable,2027-09-01,2027-11-30,Medium,4
+42,Release: Open beta,3 · Launch,Release,2027-09-15,2027-09-15,Medium,1
+43,Release: v1.0 general availability,3 · Launch,Release,2027-10-15,2027-10-15,Medium,2
+44,Release: v1.1,3 · Launch,Release,2027-11-30,2027-11-30,Medium,1
+45,Gate 4: launch review,3 · Launch,Gate,2027-11-30,2027-11-30,Medium,0.5
+46,Microsoft Teams app,4 · Growth,Deliverable,2027-12-01,2028-01-15,Low,14
+47,Calendar deadlines,4 · Growth,Deliverable,2027-12-01,2028-01-15,Low,4
+48,AI recap of long threads and personal catch-up,4 · Growth,Deliverable,2027-12-01,2028-02-15,Low,20
+49,"Team insights: decision cycle time, follow-through rate",4 · Growth,Deliverable,2028-01-15,2028-03-31,Low,10
+50,Import from Notion and Confluence decision pages,4 · Growth,Deliverable,2028-02-15,2028-03-31,Low,8
+51,Referral programme and shareable public decision pages,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low,8
+52,"Onboarding experiments, two per sprint",4 · Growth,Deliverable,2027-12-01,2028-03-31,Low,10
+53,SOC 2 Type I report,4 · Growth,Deliverable,2027-09-01,2027-12-31,Low,8
+54,Start SOC 2 Type II observation period,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low,4
+55,Hire product designer with research focus,4 · Growth,Deliverable,2027-12-01,2028-03-31,Low,2
+56,Release: v1.3,4 · Growth,Release,2028-01-15,2028-01-15,Low,1
+57,Release: v1.5,4 · Growth,Release,2028-02-15,2028-02-15,Low,1
+58,Gate 5: growth review,4 · Growth,Gate,2028-03-31,2028-03-31,Low,0.5
+59,SAML SSO and SCIM,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low,14
+60,Audit log and advanced roles,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low,8
+61,Public API and webhooks,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low,12
+62,EU data residency option,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low,8
+63,Cross-team decision log for multi-team accounts,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low,6
+64,Business plan at €16 per user per month with annual contracts,5 · Scale,Deliverable,2028-04-01,2028-05-15,Low,3
+65,Sales-assisted motion for accounts above 50 seats; first account executive,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low,8
+66,SOC 2 Type II report,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low,4
+67,Customer advisory board of eight accounts,5 · Scale,Deliverable,2028-04-01,2028-06-30,Low,2
+68,Release: v2.0 Business plan,5 · Scale,Release,2028-05-15,2028-05-15,Low,2
+69,Gate 6: Series A readiness,5 · Scale,Gate,2028-06-30,2028-06-30,Low,0.5
+70,Feedback loop: Continuous discovery interviews,0 · Discovery,Feedback loop,2027-01-04,2028-06-30,,12
+71,Feedback loop: Moderated usability tests,0 · Discovery,Feedback loop,2027-01-04,2028-06-30,,8
+72,Feedback loop: Design-partner channel and fortnightly calls,1 · Alpha,Feedback loop,2027-03-01,2028-06-30,,4
+73,Feedback loop: Product analytics review,1 · Alpha,Feedback loop,2027-03-01,2028-06-30,,3
+74,Feedback loop: In-app micro-surveys,2 · Beta,Feedback loop,2027-06-01,2028-06-30,,2
+75,Feedback loop: Product-market-fit survey and NPS,2 · Beta,Feedback loop,2027-06-01,2028-06-30,,2
+76,Feedback loop: Support ticket tagging,2 · Beta,Feedback loop,2027-06-01,2028-06-30,,3
+77,Feedback loop: A/B experiments on onboarding and pricing,2 · Beta,Feedback loop,2027-06-01,2028-06-30,,6
+78,Feedback loop: Cancellation survey and churn interviews,3 · Launch,Feedback loop,2027-09-01,2028-06-30,,3
+79,Feedback loop: Public changelog and feature voting board,3 · Launch,Feedback loop,2027-09-01,2028-06-30,,3
+80,Feedback loop: Win/loss notes from sales conversations,4 · Growth,Feedback loop,2027-12-01,2028-06-30,,1
+81,Feedback loop: Customer advisory board,5 · Scale,Feedback loop,2028-04-01,2028-06-30,,1
+82,Risk R1: An incumbent ships a comparable decision feature,,Risk,2027-01-04,2028-06-30,,
+83,Risk R2: Teams try it but do not change how they decide,,Risk,2027-03-01,2028-03-31,,
+84,Risk R3: A small team overcommits and dates slip,,Risk,2027-03-01,2028-06-30,,
+85,Risk R4: Dependence on third-party platforms,,Risk,2027-04-01,2028-06-30,,
+86,Risk R5: Funding market tightens or traction falls short of Series A expectations,,Risk,2027-09-01,2028-06-30,,
+87,Risk R6: Security incident or data breach,,Risk,2027-03-01,2028-06-30,,
+88,"Risk R7: AI recap is inaccurate, expensive or distrusted",,Risk,2027-12-01,2028-06-30,,
+89,Risk R8: Pricing or packaging does not match willingness to pay,,Risk,2027-06-01,2028-06-30,,
+90,Risk R9: A key person leaves,,Risk,2027-01-04,2028-06-30,,
+91,Risk R10: Compliance arrives too late and blocks mid-market deals,,Risk,2027-06-01,2028-06-30,,
+92,Risk R11: Friendly design partners give a false product-market-fit signal,,Risk,2027-03-01,2027-08-31,,
+93,Risk R12: Regulation changes how data or AI features must be handled,,Risk,2027-01-04,2028-06-30,,
