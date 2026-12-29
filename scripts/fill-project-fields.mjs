@@ -1,12 +1,18 @@
 #!/usr/bin/env node
-// Fills the Start and Target date fields on a GitHub Projects board from roadmap-dates.csv.
+// Fills the Start, Target, Phase, Type and Confidence fields on a GitHub Projects board
+// from roadmap-dates.csv.
 //
-//   node scripts/fill-project-dates.mjs --dry-run   # show what would change
-//   node scripts/fill-project-dates.mjs             # write the dates
+//   node scripts/fill-project-fields.mjs --dry-run   # show what would change
+//   node scripts/fill-project-fields.mjs             # write the values
 //
 // Needs the GitHub CLI signed in with project access:  gh auth refresh -s project
-// Options: --owner bromso --project 40 --repo bromso/uxcel-roadmap
-//          --start-field Start --target-field Target --csv roadmap-dates.csv
+// Options: --owner bromso --project 40 --repo bromso/uxcel-roadmap --csv roadmap-dates.csv
+//          --start-field Start --target-field Target
+//          --phase-field Phase --type-field Type --confidence-field Confidence
+//
+// Start and Target must be date fields. Phase, Type and Confidence may be single-select
+// or text fields; one that does not exist on the board is skipped with a warning.
+// Blank values in the file are left untouched on the board.
 
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -23,6 +29,11 @@ const repo = opt("repo", "bromso/uxcel-roadmap");
 const startName = opt("start-field", "Start");
 const targetName = opt("target-field", "Target");
 const csvPath = opt("csv", "roadmap-dates.csv");
+const extraNames = {
+  Phase: opt("phase-field", "Phase"),
+  Type: opt("type-field", "Type"),
+  Confidence: opt("confidence-field", "Confidence"),
+};
 
 const gh = (...a) => execFileSync("gh", a, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const ghJson = (...a) => JSON.parse(gh(...a, "--format", "json"));
@@ -61,7 +72,9 @@ const dates = new Map();
 for (const r of lines) {
   const [start, target] = [r[cStart], r[cTarget]];
   if (!isDate(start) || !isDate(target)) fail(`issue ${r[cIssue]} has a missing or malformed date in ${csvPath}`);
-  dates.set(Number(r[cIssue]), { start, target });
+  const extra = {};
+  for (const column of Object.keys(extraNames)) extra[column] = (r[col(column)] ?? "").trim();
+  dates.set(Number(r[cIssue]), { start, target, extra });
 }
 
 const projectId = ghJson("project", "view", project, "--owner", owner).id;
@@ -74,6 +87,28 @@ const fieldId = (name) => {
 const startId = fieldId(startName);
 const targetId = fieldId(targetName);
 
+// "0 · Discovery" matches an option named "0 · Discovery", "Discovery" or "discovery".
+const norm = (v) => v.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const wordsOnly = (v) => norm(v).replace(/^\d+/, "");
+const extras = []; // { column, id, isSelect, optionFor(value) }
+for (const [column, name] of Object.entries(extraNames)) {
+  const f = fields.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  if (!f) { console.warn(`Warning: no field named "${name}" on the board; skipping ${column}.`); continue; }
+  const options = f.options ?? null;
+  const optionFor = (value) =>
+    options.find((o) => norm(o.name) === norm(value)) ??
+    options.find((o) => wordsOnly(o.name) === wordsOnly(value));
+  if (options) {
+    const wanted = [...new Set([...dates.values()].map((d) => d.extra[column]).filter(Boolean))];
+    const unmatched = wanted.filter((v) => !optionFor(v));
+    if (unmatched.length) {
+      fail(`field "${f.name}" has no option for: ${unmatched.join(", ")}. ` +
+        `Its options are: ${options.map((o) => o.name).join(", ") || "(none)"}. Add the missing options and run again.`);
+    }
+  }
+  extras.push({ column, id: f.id, isSelect: Boolean(options), optionFor });
+}
+
 const items = ghJson("project", "item-list", project, "--owner", owner, "--limit", "1000").items;
 const byNumber = new Map();
 for (const item of items) {
@@ -84,13 +119,27 @@ for (const item of items) {
 
 let done = 0;
 const missing = [];
-for (const [number, { start, target }] of [...dates].sort((a, b) => a[0] - b[0])) {
+for (const [number, { start, target, extra }] of [...dates].sort((a, b) => a[0] - b[0])) {
   const itemId = byNumber.get(number);
   if (!itemId) { missing.push(number); continue; }
-  console.log(`${dryRun ? "would set" : "setting"} #${number}: ${start} to ${target}`);
+  const edits = [[startId, "--date", start], [targetId, "--date", target]];
+  const shown = [`${start} to ${target}`];
+  for (const { column, id, isSelect, optionFor } of extras) {
+    const value = extra[column];
+    if (!value) continue;
+    if (isSelect) {
+      const option = optionFor(value);
+      edits.push([id, "--single-select-option-id", option.id]);
+      shown.push(`${column}: ${option.name}`);
+    } else {
+      edits.push([id, "--text", value]);
+      shown.push(`${column}: ${value}`);
+    }
+  }
+  console.log(`${dryRun ? "would set" : "setting"} #${number}: ${shown.join(", ")}`);
   if (!dryRun) {
-    for (const [id, value] of [[startId, start], [targetId, target]]) {
-      gh("project", "item-edit", "--id", itemId, "--project-id", projectId, "--field-id", id, "--date", value);
+    for (const [id, flag, value] of edits) {
+      gh("project", "item-edit", "--id", itemId, "--project-id", projectId, "--field-id", id, flag, value);
     }
   }
   done++;
