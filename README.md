@@ -25,7 +25,7 @@ A fictional 18-month product roadmap for a team-collaboration SaaS, written for 
 | Roadmap element | In this repository |
 |---|---|
 | Phases | Labels `phase: 0 discovery` to `phase: 5 scale` |
-| Milestones | 15 repository milestones: six gates and nine releases or reports, with due dates |
+| Milestones | 16 repository milestones: a project kickoff, six gates and nine releases or reports, with due dates |
 | Parent issues | 8 issues labelled `type: epic`: one per phase, one for feedback loops, one for the risk register. Every other issue is a sub-issue of one of them |
 | Deliverables, releases, gates | Issues labelled `type: deliverable`, `type: release`, `type: gate` |
 | Feedback loops | 12 issues labelled `type: feedback loop`, each with signal, decision, cadence and owner |
@@ -45,7 +45,7 @@ Each issue body opens with a table holding Phase, Type, Start, Target and Confid
 
 ## Dates
 
-`roadmap-dates.tsv` and `roadmap-dates.csv` (same content) list all 101 issues in issue order with Phase, Type, Start, Target, Confidence and Estimate, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.
+`roadmap-dates.tsv` and `roadmap-dates.csv` (same content) list all 102 issues in issue order with Phase, Type, Start, Target, Confidence and Estimate, for filling the board's date fields. Feedback loops run from the phase they become active in to the end of the roadmap. Risks span their exposure window, from the point the risk becomes live to the point it stops mattering or the roadmap ends.
 
 ### Effort estimates
 
