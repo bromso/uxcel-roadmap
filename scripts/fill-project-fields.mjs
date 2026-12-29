@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fills the Start, Target, Phase, Type and Confidence fields on a GitHub Projects board
+// Fills the Start, Target, Phase, Type, Confidence and Estimate fields on a GitHub Projects board
 // from roadmap-dates.csv.
 //
 //   node scripts/fill-project-fields.mjs --dry-run   # show what would change
@@ -9,9 +9,11 @@
 // Options: --owner bromso --project 40 --repo bromso/uxcel-roadmap --csv roadmap-dates.csv
 //          --start-field Start --target-field Target
 //          --phase-field Phase --type-field Type --confidence-field Confidence
+//          --estimate-field Estimate
 //
 // Start and Target must be date fields. Phase, Type and Confidence may be single-select
-// or text fields; one that does not exist on the board is skipped with a warning.
+// or text fields. Estimate is a number field holding person-weeks. Any of these four that
+// does not exist on the board is skipped with a warning.
 // Blank values in the file are left untouched on the board.
 
 import { execFileSync } from "node:child_process";
@@ -29,6 +31,7 @@ const repo = opt("repo", "bromso/uxcel-roadmap");
 const startName = opt("start-field", "Start");
 const targetName = opt("target-field", "Target");
 const csvPath = opt("csv", "roadmap-dates.csv");
+const estimateName = opt("estimate-field", "Estimate");
 const extraNames = {
   Phase: opt("phase-field", "Phase"),
   Type: opt("type-field", "Type"),
@@ -74,7 +77,10 @@ for (const r of lines) {
   if (!isDate(start) || !isDate(target)) fail(`issue ${r[cIssue]} has a missing or malformed date in ${csvPath}`);
   const extra = {};
   for (const column of Object.keys(extraNames)) extra[column] = (r[col(column)] ?? "").trim();
-  dates.set(Number(r[cIssue]), { start, target, extra });
+  const cEstimate = header.indexOf("Estimate");
+  const estimate = cEstimate >= 0 ? (r[cEstimate] ?? "").trim() : "";
+  if (estimate && !(Number(estimate) >= 0)) fail(`issue ${r[cIssue]} has a malformed estimate in ${csvPath}: "${estimate}"`);
+  dates.set(Number(r[cIssue]), { start, target, extra, estimate });
 }
 
 const projectId = ghJson("project", "view", project, "--owner", owner).id;
@@ -117,9 +123,13 @@ for (const item of items) {
   if (c.type === "Issue" && itemRepo.toLowerCase() === repo.toLowerCase()) byNumber.set(c.number, item.id);
 }
 
+const estimateField = fields.find((x) => x.name.toLowerCase() === estimateName.toLowerCase());
+if (!estimateField) console.warn(`Warning: no field named "${estimateName}" on the board; skipping Estimate.`);
+else if (estimateField.options) fail(`field "${estimateField.name}" is a single-select field; Estimate needs a number field.`);
+
 let done = 0;
 const missing = [];
-for (const [number, { start, target, extra }] of [...dates].sort((a, b) => a[0] - b[0])) {
+for (const [number, { start, target, extra, estimate }] of [...dates].sort((a, b) => a[0] - b[0])) {
   const itemId = byNumber.get(number);
   if (!itemId) { missing.push(number); continue; }
   const edits = [[startId, "--date", start], [targetId, "--date", target]];
@@ -135,6 +145,10 @@ for (const [number, { start, target, extra }] of [...dates].sort((a, b) => a[0] 
       edits.push([id, "--text", value]);
       shown.push(`${column}: ${value}`);
     }
+  }
+  if (estimateField && estimate) {
+    edits.push([estimateField.id, "--number", estimate]);
+    shown.push(`Estimate: ${estimate}`);
   }
   console.log(`${dryRun ? "would set" : "setting"} #${number}: ${shown.join(", ")}`);
   if (!dryRun) {
